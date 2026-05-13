@@ -1290,22 +1290,22 @@ void fts_print_frame(struct fts_ts_info *info, short *min, short *max)
 	if (pStr == NULL)
 		return;
 
-	snprintf(pTmp, 4, "    ");
+	snprintf(pTmp, sizeof(pTmp), "    ");
 	strlcat(pStr, pTmp, lsize);
 
 	for (i = 0; i < info->SenseChannelLength; i++) {
-		snprintf(pTmp, 6, "Rx%02d  ", i);
+		snprintf(pTmp, sizeof(pTmp), "Rx%02d  ", i);
 		strlcat(pStr, pTmp, lsize);
 	}
 
 	input_raw_info(true, &info->client->dev, "%s\n", pStr);
 
 	memset(pStr, 0x0, lsize);
-	snprintf(pTmp, 2, " +");
+	snprintf(pTmp, sizeof(pTmp), " +");
 	strlcat(pStr, pTmp, lsize);
 
 	for (i = 0; i < info->SenseChannelLength; i++) {
-		snprintf(pTmp, 6, "------");
+		snprintf(pTmp, sizeof(pTmp), "------");
 		strlcat(pStr, pTmp, lsize);
 	}
 
@@ -1313,11 +1313,11 @@ void fts_print_frame(struct fts_ts_info *info, short *min, short *max)
 
 	for (i = 0; i < info->ForceChannelLength; i++) {
 		memset(pStr, 0x0, lsize);
-		snprintf(pTmp, 7, "Tx%02d | ", i);
+		snprintf(pTmp, sizeof(pTmp), "Tx%02d | ", i);
 		strlcat(pStr, pTmp, lsize);
 
 		for (j = 0; j < info->SenseChannelLength; j++) {
-			snprintf(pTmp, 6, "%5d ", info->pFrame[(i * info->SenseChannelLength) + j]);
+			snprintf(pTmp, sizeof(pTmp), "%5d ", info->pFrame[(i * info->SenseChannelLength) + j]);
 			strlcat(pStr, pTmp, lsize);
 
 			if (i > 0) {
@@ -5953,4 +5953,3 @@ out:
 	sec->cmd_state = SEC_CMD_STATUS_WAITING;
 	sec_cmd_set_cmd_exit(sec);
 }
-

@@ -192,7 +192,9 @@ function prepare_vendor_dlkm() {
     VENDOR_DLKM_MODULES_LIST="${MODULES_STAGING_DIR}/vendor_dlkm.modules.load"
   fi
 
-  SUPER_IMAGE_CONTENTS+=("${DIST_DIR}/vendor_dlkm.img")
+  if [ "${SKIP_VENDOR_DLKM_IMAGE}" != "1" ]; then
+    SUPER_IMAGE_CONTENTS+=("${DIST_DIR}/vendor_dlkm.img")
+  fi
   rm ${COMBINED_MODULE_LIST}
 }
 
@@ -220,7 +222,9 @@ function prepare_system_dlkm() {
       fi
 
     fi
-    SUPER_IMAGE_CONTENTS+=("${DIST_DIR}/system_dlkm.img")
+    if [ "${SKIP_SYSTEM_DLKM_IMAGE}" != "1" ]; then
+      SUPER_IMAGE_CONTENTS+=("${DIST_DIR}/system_dlkm.img")
+    fi
   fi
 }
 append_cmd DIST_CMDS 'prepare_system_dlkm'

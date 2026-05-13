@@ -261,8 +261,8 @@ msm_drm-$(CONFIG_DISPLAY_SAMSUNG) += samsung/PBA_BOOTING/ss_dsi_panel_PBA_BOOTIN
 include $(DISPLAY_ROOT)/msm/samsung/GTS9_ANA38407_AMSA10FA01/GTS9_ANA38407_AMSA10FA01.conf
 ccflags-y +=	-include $(DISPLAY_ROOT)/msm/samsung/GTS9_ANA38407_AMSA10FA01/GTS9_ANA38407_AMSA10FA01.h
 
-XXD := /usr/bin/xxd
-SED := /bin/sed
+XXD := xxd
+SED := sed
 
 #Translate .dat file to .h to cover the case which can not use request_firmware(Recovery Mode)
 CLEAR_TMP := $(shell rm -f GTS9_ANA38407_AMSA10FA01_PDF_DATA)

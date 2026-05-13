@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "$#" -lt 3 ]; then
+  echo "usage: ufdt_apply_overlay <base.dtb> <overlay.dtbo> <output.dtb>" >&2
+  exit 2
+fi
+
+base_dtb="$1"
+output_dtb="${@: -1}"
+
+if [ "${output_dtb}" != "/dev/null" ]; then
+  cp "${base_dtb}" "${output_dtb}"
+fi

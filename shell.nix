@@ -61,6 +61,7 @@ pkgs.mkShell {
     export BUILD_GKI_CERTIFICATION_TOOLS="0"
     export SKIP_GKI_CERTIFICATION_TOOLS="1"
     export SKIP_SYSTEM_DLKM_IMAGE="1"
+    export SKIP_VENDOR_DLKM_IMAGE="1"
     export LLVM=1
     export LLVM_IAS=1
     export CC="${llvm.clang-unwrapped}/bin/clang"
@@ -72,6 +73,7 @@ pkgs.mkShell {
     export CPATH="${pkgs.zlib.dev}/include''${CPATH:+:$CPATH}"
     export LIBRARY_PATH="${pkgs.glibc.out}/lib:${pkgs.zlib.out}/lib''${LIBRARY_PATH:+:$LIBRARY_PATH}"
     export PKG_CONFIG_PATH="${pkgs.zlib.dev}/lib/pkgconfig''${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+    export PATH="$PWD/tools:$PATH"
 
     export ANDROID_PRODUCT_OUT="$ANDROID_BUILD_TOP/out/target/product/$MODEL"
     export OUT_DIR="$ANDROID_BUILD_TOP/out/msm-$CHIPSET_NAME-$CHIPSET_NAME-$TARGET_PRODUCT"

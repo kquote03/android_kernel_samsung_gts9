@@ -384,14 +384,16 @@ function build_system_dlkm() {
     done
   fi
 
-  build_image "${SYSTEM_DLKM_STAGING_DIR}" "${system_dlkm_props_file}" \
-    "${DIST_DIR}/system_dlkm.img" /dev/null
+  if [ "${SKIP_SYSTEM_DLKM_IMAGE}" != "1" ]; then
+    build_image "${SYSTEM_DLKM_STAGING_DIR}" "${system_dlkm_props_file}" \
+      "${DIST_DIR}/system_dlkm.img" /dev/null
 
-  # No need to sign the image as modules are signed
-  avbtool add_hashtree_footer \
-    --partition_name system_dlkm \
-    --hash_algorithm sha256 \
-    --image "${DIST_DIR}/system_dlkm.img"
+    # No need to sign the image as modules are signed
+    avbtool add_hashtree_footer \
+      --partition_name system_dlkm \
+      --hash_algorithm sha256 \
+      --image "${DIST_DIR}/system_dlkm.img"
+  fi
 
   # Archive system_dlkm_staging_dir
   tar -czf "${DIST_DIR}/system_dlkm_staging_archive.tar.gz" -C "${SYSTEM_DLKM_STAGING_DIR}" .

@@ -15,7 +15,7 @@
 #ifndef DISPLAYPORT_BIGDATA_H
 #define DISPLAYPORT_BIGDATA_H
 #include <linux/platform_device.h>
-#include <stdarg.h>
+#include <linux/stdarg.h>
 
 enum DP_BD_ITEM_LIST {
 	ERR_AUX,

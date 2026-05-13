@@ -323,8 +323,12 @@ if [ "${COPY_NEEDED}" == "1" ]; then
   if [ -s "${system_dlkm_kos}" ]; then
     mkdir -p ${ANDROID_KERNEL_OUT}/system_dlkm/
     # Unzip the system_dlkm staging tar copied from kernel_platform to system_dlkm out directory
-    tar -xf ${ANDROID_KP_OUT_DIR}/dist/system_dlkm_staging_archive.tar.gz \
-	-C ${ANDROID_KERNEL_OUT}/system_dlkm/
+    if [ -e ${ANDROID_KP_OUT_DIR}/dist/system_dlkm_staging_archive.tar.gz ]; then
+      tar -xf ${ANDROID_KP_OUT_DIR}/dist/system_dlkm_staging_archive.tar.gz \
+	  -C ${ANDROID_KERNEL_OUT}/system_dlkm/
+    else
+      cp $(cat ${system_dlkm_kos}) ${ANDROID_KERNEL_OUT}/system_dlkm/
+    fi
   else
     echo "  WARNING!! No system_dlkm (second stage) modules found"
   fi

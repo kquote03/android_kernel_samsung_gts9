@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$1"
+
+(
+  cd "$root"
+  find . -print0 | LC_ALL=C sort -z | cpio --null -o -H newc --owner root:root 2>/dev/null
+)

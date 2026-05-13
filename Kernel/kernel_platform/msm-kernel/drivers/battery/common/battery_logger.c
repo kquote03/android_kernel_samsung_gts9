@@ -19,11 +19,7 @@
 #include <linux/syscalls.h>
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(6, 1, 0))
-#include <stdarg.h>
-#else
 #include <linux/stdarg.h>
-#endif
 
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 0, 0))
 #include <linux/time64.h>

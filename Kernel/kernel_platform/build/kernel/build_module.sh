@@ -115,17 +115,18 @@ if [[ -n "${LLVM}" ]]; then
   # Reset a bunch of variables that the kernel's top level Makefile does, just
   # in case someone tries to use these binaries in this script such as in
   # initramfs generation below.
-  HOSTCC=clang
-  HOSTCXX=clang++
-  CC=clang
-  LD=ld.lld
-  AR=llvm-ar
-  NM=llvm-nm
-  OBJCOPY=llvm-objcopy
-  OBJDUMP=llvm-objdump
-  READELF=llvm-readelf
-  OBJSIZE=llvm-size
-  STRIP=llvm-strip
+  HOSTCC=${HOSTCC:-clang}
+  HOSTCXX=${HOSTCXX:-clang++}
+  CC=${CC:-clang}
+  LD=${LD:-ld.lld}
+  AR=${AR:-llvm-ar}
+  NM=${NM:-llvm-nm}
+  OBJCOPY=${OBJCOPY:-llvm-objcopy}
+  OBJDUMP=${OBJDUMP:-llvm-objdump}
+  READELF=${READELF:-llvm-readelf}
+  OBJSIZE=${OBJSIZE:-llvm-size}
+  STRIP=${STRIP:-llvm-strip}
+  TOOL_ARGS+=("HOSTCC=${HOSTCC}" "HOSTCXX=${HOSTCXX}" "CC=${CC}" "LD=${LD}" "AR=${AR}" "NM=${NM}" "OBJCOPY=${OBJCOPY}" "OBJDUMP=${OBJDUMP}" "OBJSIZE=${OBJSIZE}" "READELF=${READELF}" "STRIP=${STRIP}")
 else
   if [ -n "${HOSTCC}" ]; then
     TOOL_ARGS+=("HOSTCC=${HOSTCC}")
@@ -287,4 +288,3 @@ for EXT_MOD in ${EXT_MODULES}; do
   fi
   set +x
 done
-

@@ -1193,7 +1193,7 @@ if [ -n "${MODULES}" ]; then
   fi
 fi
 
-if [ "${BUILD_SYSTEM_DLKM}" = "1"  ] && [ "${SKIP_SYSTEM_DLKM_IMAGE}" != "1" ]; then
+if [ "${BUILD_SYSTEM_DLKM}" = "1"  ]; then
   build_system_dlkm
 fi
 
@@ -1225,7 +1225,7 @@ if [ -n "${ABL_SRC}" ]; then
 fi
 rm -f "${ABL_OLD_ENVIRONMENT}"
 
-if [ -n "${VENDOR_DLKM_MODULES_LIST}" ]; then
+if [ -n "${VENDOR_DLKM_MODULES_LIST}" ] && [ "${SKIP_VENDOR_DLKM_IMAGE}" != "1" ]; then
   build_vendor_dlkm
 fi
 

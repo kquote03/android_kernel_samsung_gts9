@@ -4,3 +4,5 @@ Kernel/.nix-*-patched
 Kernel/kernel_platform/prebuilts/
 Kernel/out/
 __pycache__/
+Kernel/device/qcom/gki-kernel/
+Kernel/exports.txt
