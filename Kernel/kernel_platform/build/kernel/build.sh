@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Copyright (C) 2019 The Android Open Source Project
 #
@@ -900,7 +900,7 @@ if [ "${DO_NOT_STRIP_MODULES}" != "1" ]; then
 fi
 
 KL_DIR=${OUT_DIR##*/}
-if [[ "${KL_DIR}" == "common" ]] && [[ "${KMI_SYMBOL_LIST_STRICT_MODE}" = "1" ]] && [[ "${SEC_BUILD_OPTION_KUNIT}" != "true" ]]; then
+if [[ "${KL_DIR}" == "common" ]] && [[ "${KMI_SYMBOL_LIST_STRICT_MODE}" = "1" ]] && [[ "${SEC_BUILD_OPTION_KUNIT}" != "true" ]] && [[ "${SKIP_ABI_DUMP}" != "1" ]]; then
   echo "========================================================"
   echo " Creating ABI dump"
   
@@ -1014,7 +1014,7 @@ if [[ -z "${SKIP_EXT_MODULES}" ]] && [[ -n "${EXT_MODULES}" ]]; then
 
 fi
 
-if [ "${BUILD_GKI_CERTIFICATION_TOOLS}" = "1"  ]; then
+if [ "${BUILD_GKI_CERTIFICATION_TOOLS}" = "1"  ] && [ "${SKIP_GKI_CERTIFICATION_TOOLS}" != "1" ]; then
   GKI_CERTIFICATION_TOOLS_TAR="gki_certification_tools.tar.gz"
   echo "========================================================"
   echo " Generating ${GKI_CERTIFICATION_TOOLS_TAR}"
@@ -1033,7 +1033,11 @@ find ${ROOT_DIR} -name TEST_MAPPING \
   -not -path "${ROOT_DIR}/\.repo*" \
   -not -path "${ROOT_DIR}/out*" \
   > ${TEST_MAPPING_FILES}
-soong_zip -o ${DIST_DIR}/test_mappings.zip -C ${ROOT_DIR} -l ${TEST_MAPPING_FILES}
+if command -v soong_zip >/dev/null 2>&1; then
+  soong_zip -o ${DIST_DIR}/test_mappings.zip -C ${ROOT_DIR} -l ${TEST_MAPPING_FILES}
+else
+  echo "Skipping test_mappings.zip: soong_zip not found"
+fi
 
 if [ -n "${EXTRA_CMDS}" ]; then
   echo "========================================================"
@@ -1189,7 +1193,7 @@ if [ -n "${MODULES}" ]; then
   fi
 fi
 
-if [ "${BUILD_SYSTEM_DLKM}" = "1"  ]; then
+if [ "${BUILD_SYSTEM_DLKM}" = "1"  ] && [ "${SKIP_SYSTEM_DLKM_IMAGE}" != "1" ]; then
   build_system_dlkm
 fi
 

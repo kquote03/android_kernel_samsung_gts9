@@ -1,2 +1,6 @@
 Kernel.tar.gz
 Platform.tar.gz
+Kernel/.nix-*-patched
+Kernel/kernel_platform/prebuilts/
+Kernel/out/
+__pycache__/

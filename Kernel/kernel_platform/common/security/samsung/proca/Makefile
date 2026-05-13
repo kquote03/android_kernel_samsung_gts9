@@ -1,4 +1,4 @@
-SHELL := /bin/bash
+SHELL := /usr/bin/env bash
 
 KERNEL := $(VERSION)_$(PATCHLEVEL)
 ifeq ($(CONFIG_MACH_MT6853),y)

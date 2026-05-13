@@ -100,7 +100,7 @@ BUILDTOOLS_PREBUILT_BIN
 
 # Have host compiler use LLD and compiler-rt.
 LLD_COMPILER_RT="-fuse-ld=lld --rtlib=compiler-rt"
-if [[ -n "${NDK_TRIPLE}" ]]; then
+if [[ -n "${NDK_TRIPLE}" && "${ALLOW_MISSING_NDK}" != "1" ]]; then
   NDK_DIR=${ROOT_DIR}/prebuilts/ndk-r23
   if [[ ! -d "${NDK_DIR}" ]]; then
     # Kleaf/Bazel will checkout the ndk to a different directory than
@@ -208,17 +208,18 @@ if [[ -n "${LLVM}" ]]; then
   # Reset a bunch of variables that the kernel's top level Makefile does, just
   # in case someone tries to use these binaries in this script such as in
   # initramfs generation below.
-  HOSTCC=clang
-  HOSTCXX=clang++
-  CC=clang
-  LD=ld.lld
-  AR=llvm-ar
-  NM=llvm-nm
-  OBJCOPY=llvm-objcopy
-  OBJDUMP=llvm-objdump
-  OBJSIZE=llvm-size
-  READELF=llvm-readelf
-  STRIP=llvm-strip
+  HOSTCC=${HOSTCC:-clang}
+  HOSTCXX=${HOSTCXX:-clang++}
+  CC=${CC:-clang}
+  LD=${LD:-ld.lld}
+  AR=${AR:-llvm-ar}
+  NM=${NM:-llvm-nm}
+  OBJCOPY=${OBJCOPY:-llvm-objcopy}
+  OBJDUMP=${OBJDUMP:-llvm-objdump}
+  OBJSIZE=${OBJSIZE:-llvm-size}
+  READELF=${READELF:-llvm-readelf}
+  STRIP=${STRIP:-llvm-strip}
+  tool_args+=("HOSTCC=${HOSTCC}" "HOSTCXX=${HOSTCXX}" "CC=${CC}" "LD=${LD}" "AR=${AR}" "NM=${NM}" "OBJCOPY=${OBJCOPY}" "OBJDUMP=${OBJDUMP}" "OBJSIZE=${OBJSIZE}" "READELF=${READELF}" "STRIP=${STRIP}")
 else
   if [ -n "${HOSTCC}" ]; then
     tool_args+=("HOSTCC=${HOSTCC}")
