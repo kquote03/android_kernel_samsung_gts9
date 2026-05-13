@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0
 
 # Test for checking ICMP response with dummy address instead of 0.0.0.0.

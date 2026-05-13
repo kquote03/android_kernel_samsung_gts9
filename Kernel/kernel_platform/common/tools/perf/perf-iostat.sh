@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0
 # perf iostat
 # Alexander Antonov <alexander.antonov@linux.intel.com>

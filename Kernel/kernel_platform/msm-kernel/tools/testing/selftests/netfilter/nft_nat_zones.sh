@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #
 # Test connection tracking zone and NAT source port reallocation support.
 #

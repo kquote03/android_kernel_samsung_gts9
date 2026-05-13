@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0
 #
 # Test devlink-trap L2 drops functionality over mlxsw. Each registered L2 drop

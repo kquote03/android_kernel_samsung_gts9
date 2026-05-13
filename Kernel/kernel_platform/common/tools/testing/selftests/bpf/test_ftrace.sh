@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 TR=/sys/kernel/debug/tracing/
 clear_trace() { # reset trace output

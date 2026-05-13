@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # test perf probe of function from different CU
 # SPDX-License-Identifier: GPL-2.0
 

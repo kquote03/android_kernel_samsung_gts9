@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0+ or MIT
 
 NR_CPUS=`grep '^processor' /proc/cpuinfo | wc -l`

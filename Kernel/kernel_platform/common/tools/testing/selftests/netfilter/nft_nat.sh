@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #
 # This test is for basic NAT functionality: snat, dnat, redirect, masquerade.
 #

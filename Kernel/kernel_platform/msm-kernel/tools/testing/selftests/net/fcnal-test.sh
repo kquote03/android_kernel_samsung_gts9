@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0
 #
 # Copyright (c) 2019 David Ahern <dsahern@gmail.com>. All rights reserved.

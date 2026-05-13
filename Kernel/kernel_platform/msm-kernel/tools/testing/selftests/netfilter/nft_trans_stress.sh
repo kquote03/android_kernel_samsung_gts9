@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #
 # This test is for stress-testing the nf_tables config plane path vs.
 # packet path processing: Make sure we never release rules that are

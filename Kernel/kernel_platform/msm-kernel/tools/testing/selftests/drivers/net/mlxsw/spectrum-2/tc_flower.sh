@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0
 
 # This test is for checking the A-TCAM and C-TCAM operation in Spectrum-2.

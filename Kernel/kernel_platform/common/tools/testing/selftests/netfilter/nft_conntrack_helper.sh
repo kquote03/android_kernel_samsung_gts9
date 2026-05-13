@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #
 # This tests connection tracking helper assignment:
 # 1. can attach ftp helper to a connection from nft ruleset.

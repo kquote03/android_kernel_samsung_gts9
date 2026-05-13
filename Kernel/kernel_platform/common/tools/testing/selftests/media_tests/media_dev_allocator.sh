@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0
 # Media Device Allocator API test script
 # Copyright (c) 2019 Shuah Khan <shuah@kernel.org>

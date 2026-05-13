@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0
 
 # Handles creation and destruction of IP-in-IP or GRE tunnels over the given

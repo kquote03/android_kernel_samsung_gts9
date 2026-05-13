@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Test insertion speed for packets with identical addresses/ports
 # that are all placed in distinct conntrack zones.

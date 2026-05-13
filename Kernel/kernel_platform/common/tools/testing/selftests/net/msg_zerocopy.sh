@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #
 # Send data between two processes across namespaces
 # Run twice: once without and once with zerocopy

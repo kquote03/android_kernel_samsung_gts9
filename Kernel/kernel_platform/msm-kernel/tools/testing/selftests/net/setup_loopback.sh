@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0
 
 readonly FLUSH_PATH="/sys/class/net/${dev}/gro_flush_timeout"

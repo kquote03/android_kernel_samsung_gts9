@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # please run as root
 
 # Kselftest framework requirement - SKIP code is 4.

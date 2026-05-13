@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0
 #
 # Test a "one-armed router" [1] scenario. Packets forwarded between H1 and H2

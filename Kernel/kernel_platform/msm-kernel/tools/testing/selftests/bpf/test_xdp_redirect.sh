@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Create 2 namespaces with two veth peers, and
 # forward packets in-between using generic XDP
 #

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 TCID="safesetid-test.sh"
 errcode=0

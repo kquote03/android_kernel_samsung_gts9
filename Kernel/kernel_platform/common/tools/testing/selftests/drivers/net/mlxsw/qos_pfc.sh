@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0
 #
 # This test injects a 10-MB burst of traffic with VLAN tag and 802.1p priority

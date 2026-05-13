@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Connects 6 network namespaces through veths.
 # Each NS may have different IPv6 global scope addresses :
 #   NS1 ---- NS2 ---- NS3 ---- NS4 ---- NS5 ---- NS6

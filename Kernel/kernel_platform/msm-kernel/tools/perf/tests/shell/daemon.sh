@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # daemon operations
 # SPDX-License-Identifier: GPL-2.0
 

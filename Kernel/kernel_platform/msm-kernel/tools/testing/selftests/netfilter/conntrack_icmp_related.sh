@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #
 # check that ICMP df-needed/pkttoobig icmp are set are set as related
 # state

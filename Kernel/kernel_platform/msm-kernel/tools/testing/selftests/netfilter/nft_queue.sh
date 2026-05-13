@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #
 # This tests nf_queue:
 # 1. can process packets from all hooks

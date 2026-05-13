@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0
 
 # Test for DSCP prioritization and rewrite. Packets ingress $swp1 with a DSCP

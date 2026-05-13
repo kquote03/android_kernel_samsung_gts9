@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0
 #
 # extended toeplitz test: test rxhash plus, optionally, either (1) rss mapping

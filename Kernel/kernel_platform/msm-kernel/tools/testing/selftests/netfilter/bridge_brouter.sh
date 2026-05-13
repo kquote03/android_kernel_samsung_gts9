@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #
 # This test is for bridge 'brouting', i.e. make some packets being routed
 # rather than getting bridged even though they arrive on interface that is

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #
 # This test is for checking rtnetlink callpaths, and get as much coverage as possible.
 #

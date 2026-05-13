@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #
 # Copyright (C) 2017 Luis R. Rodriguez <mcgrof@kernel.org>
 #
