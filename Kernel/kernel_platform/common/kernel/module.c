@@ -4094,6 +4094,15 @@ static int load_module(struct load_info *info, const char __user *uargs,
 #endif
 
 	/*
+	 * Samsung stock DLKM modules may have been built against the stock GKI
+	 * ABI. Container-oriented GKI config changes such as CGROUP_DEVICE alter
+	 * ABI-visible state enough to trip modversion/vermagic checks before
+	 * Android can finish booting. Force those checks off for this custom GKI.
+	 */
+	flags |= MODULE_INIT_IGNORE_MODVERSIONS;
+	flags |= MODULE_INIT_IGNORE_VERMAGIC;
+
+	/*
 	 * Do the signature check (if any) first. All that
 	 * the signature check needs is info->len, it does
 	 * not need any of the section info. That can be
