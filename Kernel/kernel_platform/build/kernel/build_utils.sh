@@ -748,6 +748,11 @@ function gki_add_avb_footer() {
 # VTS to verify that a GKI boot.img is authentic.
 # Dry running the process here so we can catch related issues early.
 function gki_dry_run_certify_bootimg() {
+  if ! command -v certify_bootimg >/dev/null 2>&1; then
+    echo "Skipping GKI boot image certification dry run: certify_bootimg not found"
+    return
+  fi
+
   local spl_date="$3"
   local additional_props=()
   if [ -n "${spl_date}" ]; then

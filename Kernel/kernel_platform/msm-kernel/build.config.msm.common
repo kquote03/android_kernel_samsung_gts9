@@ -302,10 +302,12 @@ function copy_dist_bins() (
   set +x
   set -e
   mkdir -p ${COMMON_OUT_DIR}/host/bin
+  chmod -R u+w ${COMMON_OUT_DIR}/host/bin
   echo "Copying binaries to host/bin"
   for FILE in ${DIST_BINS}; do
     if [ -f ${ROOT_DIR}/${FILE} ]; then
       echo "  $FILE"
+      rm -f ${COMMON_OUT_DIR}/host/bin/$(basename ${FILE})
       cp -p ${ROOT_DIR}/${FILE} ${COMMON_OUT_DIR}/host/bin/
     else
       echo "  $FILE is not a file, skipping"

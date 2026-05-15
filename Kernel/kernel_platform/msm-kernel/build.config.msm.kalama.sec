@@ -5,3 +5,8 @@
 ################################################################################
 ## Inheriting configs from samsung
 . ${KERNEL_DIR}/build.config.sec
+
+# Samsung's open-source package does not include the stock vendor_boot ramdisk.
+# A generated vendor_boot.img is therefore structurally different from the
+# device partition and should not be flashed.
+SKIP_VENDOR_BOOT=1
