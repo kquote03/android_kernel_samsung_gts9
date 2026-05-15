@@ -4115,7 +4115,11 @@ SYSCALL_DEFINE3(fsmount, int, fs_fd, unsigned int, flags,
 		goto err_unlock;
 	}
 	newmount.dentry = dget(fc->root);
+#ifdef CONFIG_KDP_NS
+	kdp_assign_mnt_flags(((struct kdp_mount *)real_mount(newmount.mnt))->mnt, mnt_flags);
+#else
 	newmount.mnt->mnt_flags = mnt_flags;
+#endif
 
 	/* We've done the mount bit - now move the file context into more or
 	 * less the same state as if we'd done an fspick().  We don't want to
